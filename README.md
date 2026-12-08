@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#release-roadmap"><img src="https://img.shields.io/badge/Status-Under%20Review-orange.svg" alt="Status: Under Review"></a>
   <a href="#planned-repository-structure"><img src="https://img.shields.io/badge/Code-Coming%20Upon%20Acceptance-blue.svg" alt="Code: Coming Upon Acceptance"></a>
-  <a href="https://huggingface.co/naiqi/SilentAgora"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Weights-LoRA%20Adapters%20Coming%20Soon-yellow.svg" alt="Model Weights"></a>
+  <a href="https://huggingface.co/naiqi/SilentAgora"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Weights-30%20LoRA%20Adapters%20Coming%20Soon-yellow.svg" alt="30 LoRA Adapters Coming Soon"></a>
   <a href="#license"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License: Apache 2.0"></a>
 </p>
 
@@ -14,15 +14,15 @@
 ---
 
 > [!NOTE]
-> **Pre-Release Notice:** This repository hosts the upcoming official release of **SilentAgora**. Our paper is currently under peer review; the full source code, data splits, and model weights will be made publicly available here and on Hugging Face Hub **upon acceptance**.
+> **Pre-Release Notice:** This repository hosts the upcoming official release of **SilentAgora**. Our paper is currently under peer review; the full source code, data splits, and model weights (already prepared for release on Hugging Face Hub) will be made publicly available upon acceptance.
 
 ---
 
 ## Release Roadmap
 
 - [ ] **Source Code:** Complete training, inference, evaluation, and analysis codebase.
-- [ ] **Model Weights:** Lightweight PEFT LoRA checkpoints hosted on Hugging Face Hub.
-- [ ] **Data & Evaluation Suite:** Decontaminated prompt splits and unified multi-benchmark evaluation scripts.
+- [ ] **Model Weights:** **30 lightweight PEFT LoRA adapters (~1.75 GB total)** prepared on Hugging Face Hub.
+- [ ] **Data & Evaluation Suite:** **3 frozen, decontaminated prompt split files (~0.6 MB)** and unified multi-benchmark evaluation scripts.
 - [ ] **Reproducibility Scripts:** End-to-end scripts for reproducing all reported tables and figures.
 
 ---
@@ -36,7 +36,7 @@ SilentAgora/
 ├── scripts/              # CLI entrypoints for data preparation, training, multi-benchmark evaluation, and analysis
 ├── data/                 # Frozen, decontaminated prompt splits (JSONL)
 ├── tests/                # Unit tests for data processing and core training/evaluation components
-├── third_party/          # Self-contained symbolic math verification utilities
+├── third_party/          # Self-contained answer verification utilities
 └── requirements.txt      # Minimal Python dependency list
 ```
 
@@ -49,25 +49,43 @@ SilentAgora/
 
 ## Planned Model Weights
 
-All released checkpoints are lightweight **PEFT LoRA adapters** (`adapter_model.safetensors` + `adapter_config.json`, `bfloat16`, ~39–71 MB each) that load directly onto official open-weight Hugging Face base models—no modified base weights are required.
+All prepared checkpoints are lightweight **PEFT LoRA adapters** (`adapter_model.safetensors` + `adapter_config.json`, `bfloat16`, ~39–70 MB each; **30 adapters, ~1.75 GB total** across weights, configs, and **3 frozen prompt split files (~0.6 MB)**) that load directly onto official open-weight Hugging Face base models—no modified base weights are required.
 
-### 1. Core Checkpoints (8 LoRA Adapters, ~425 MB Total)
+### Hugging Face Hub Layout
 
-| Base Model (Hugging Face ID) | Adapters to Release | Approx. Size (Each) | Format | Status |
-| :--- | :---: | :---: | :---: | :---: |
-| `Qwen/Qwen3-4B-Base` | 1 | ~63 MB | PEFT LoRA (`safetensors`) | Coming Soon |
-| `Qwen/Qwen3-1.7B-Base` | 2 | ~67 MB | PEFT LoRA (`safetensors`) | Coming Soon |
-| `Qwen/Qwen2.5-1.5B` | 1 | ~71 MB | PEFT LoRA (`safetensors`) | Coming Soon |
-| `meta-llama/Llama-3.2-1B-Instruct` | 1 | ~43 MB | PEFT LoRA (`safetensors`) | Coming Soon |
-| `Qwen/Qwen3-0.6B-Base` | 2 | ~39 MB | PEFT LoRA (`safetensors`) | Coming Soon |
-| `Qwen/Qwen3-0.6B` | 1 | ~39 MB | PEFT LoRA (`safetensors`) | Coming Soon |
+```text
+<hf-repo-id>/
+├── README.md        # Model card and checkpoint index
+├── silentagora/     # 8 core LoRA adapters (~425 MB)
+├── baselines/       # 15 matched baseline LoRA adapters (~857 MB)
+├── ablations/       # 7 controlled ablation LoRA adapters (~466 MB)
+└── data/            # 3 frozen, decontaminated prompt split files (~0.6 MB)
+```
 
-### 2. Matched Baseline Checkpoints (Optional Reproduction Bundle, 8–10 LoRA Adapters, ~520–630 MB Total)
+### Checkpoint Summary by Base Model
 
-To facilitate exact reproduction of all main comparison tables, we also plan to release the matched baseline LoRA checkpoints trained under identical setups:
-- **`Qwen/Qwen3-4B-Base`:** 4 matched baseline adapters (~63 MB each)
-- **`Qwen/Qwen3-1.7B-Base`:** 4 matched baseline adapters (~67 MB each)
-- **Cross-family baselines (`Qwen2.5-1.5B`, `Llama-3.2-1B-Instruct`):** 2 additional reference adapters (~71 MB / ~43 MB)
+| Base Model (Hugging Face ID) | Core (`silentagora/`) | Baselines (`baselines/`) | Ablations (`ablations/`) | Total Adapters | Approx. Size (Each) | Format |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| `Qwen/Qwen3-4B-Base` | 1 | 4 | 0 | **5** | ~63 MB | PEFT LoRA (`safetensors`) |
+| `Qwen/Qwen3-1.7B-Base` | 2 | 5 | 7 | **14** | ~67 MB | PEFT LoRA (`safetensors`) |
+| `Qwen/Qwen2.5-1.5B` | 1 | 1 | 0 | **2** | ~70 MB | PEFT LoRA (`safetensors`) |
+| `meta-llama/Llama-3.2-1B-Instruct` | 1 | 2 | 0 | **3** | ~43 MB | PEFT LoRA (`safetensors`) |
+| `Qwen/Qwen3-0.6B-Base` | 2 | 2 | 0 | **4** | ~39 MB | PEFT LoRA (`safetensors`) |
+| `Qwen/Qwen3-0.6B` | 1 | 1 | 0 | **2** | ~39 MB | PEFT LoRA (`safetensors`) |
+| **Total** | **8** | **15** | **7** | **30** | **~1.75 GB total** | PEFT LoRA (`safetensors`) |
+
+### Loading Preview
+
+```python
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+
+base_id = "<base-model-hf-id>"
+tokenizer = AutoTokenizer.from_pretrained(base_id)
+base_model = AutoModelForCausalLM.from_pretrained(base_id, torch_dtype=torch.bfloat16, device_map="auto")
+model = PeftModel.from_pretrained(base_model, "<hf-repo-id>", subfolder="<adapter-subfolder>")
+```
 
 ---
 
