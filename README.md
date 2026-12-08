@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#release-roadmap"><img src="https://img.shields.io/badge/Status-Under%20Review-orange.svg" alt="Status: Under Review"></a>
   <a href="#planned-repository-structure"><img src="https://img.shields.io/badge/Code-Coming%20Upon%20Acceptance-blue.svg" alt="Code: Coming Upon Acceptance"></a>
-  <a href="https://huggingface.co/naiqi/SilentAgora"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Weights-30%20LoRA%20Adapters%20Coming%20Soon-yellow.svg" alt="30 LoRA Adapters Coming Soon"></a>
+  <a href="https://huggingface.co/naiqi/SilentAgora"><img src="https://img.shields.io/badge/Weights-30%20LoRA%20Adapters%20Coming%20Soon-yellow.svg?logo=huggingface&logoColor=white" alt="30 LoRA Adapters Coming Soon"></a>
   <a href="#license"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License: Apache 2.0"></a>
 </p>
 
